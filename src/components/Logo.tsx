@@ -1,6 +1,4 @@
-import React from "react";
-
-import { namedImageMap } from "../infrastructure/namedImages";
+import { namedImageMap, NamedImageNames } from "../infrastructure/namedImages";
 
 export type LogoProps = {
   name?: string;
@@ -19,7 +17,7 @@ export function Logo(props: LogoProps) {
   //   [style.large_sq]: size === 'large-sq',
   //   [style.small]: size === 'small',
   // });
-  const image = namedImageMap[name];
+  const image = namedImageMap[name as NamedImageNames];
   if (to != null) {
     return (
       <a href={to} target="_blank" className={size}>
